@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qmfrqq · 嵌入式软件与二进制工具</title>
+<meta name="description" content="qmfrqq 的项目索引：嵌入式命令行框架 xcmd、寄存器位域编辑器 bitmap-studio、内存 dump 解析器 mem-link、DDR 时序图谱 tck-atlas。">
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#11151b; --panel-2:#151a21;
+    --line:#232a34; --text:#e6edf3; --dim:#8b98a8; --accent:#7cc4ff; --accent-2:#f5b942;
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16233a 0%,transparent 60%),var(--bg);
+    color:var(--text);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{padding:96px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  h1{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+  h1 span{color:var(--dim);font-weight:400}
+  .lead{max-width:56ch;color:var(--dim);font-size:17px;margin:0 0 28px}
+  .lead b{color:var(--text);font-weight:600}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{
+    font:600 13px/1 var(--mono);padding:11px 16px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);transition:.18s;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .links a.primary{background:var(--accent);color:#06121f;border-color:var(--accent)}
+  .links a.primary:hover{background:#a3d6ff;color:#06121f}
+
+  main{padding:64px 0 24px}
+  .sec{margin-bottom:64px}
+  .sec h2{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 22px;display:flex;align-items:center;gap:12px}
+  .sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{
+    display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);
+    border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    transition:.2s;position:relative;overflow:hidden;
+  }
+  .card:hover{border-color:#3b4a5e;transform:translateY(-2px)}
+  .card .name{font:600 17px/1.3 var(--mono);display:flex;align-items:center;gap:8px}
+  .card .name .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);flex:none}
+  .card p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.65}
+  .card .meta{margin-top:auto;padding-top:6px;font:500 11.5px/1 var(--mono);color:#6f7d8f;letter-spacing:.04em}
+  .card .acts{display:flex;gap:14px;margin-top:12px;font:600 12.5px/1 var(--mono)}
+  .card .acts a{color:var(--accent);border-bottom:1px solid transparent}
+  .card .acts a:hover{border-color:var(--accent)}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:32px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .about h3{margin:0 0 10px;font-size:15px;font-family:var(--mono);letter-spacing:.02em}
+  .about p{margin:0;color:var(--dim);font-size:14.5px}
+  .about ul{margin:0;padding-left:18px;color:var(--dim);font-size:14.5px}
+  .about li{margin-bottom:6px}
+
+  footer{padding:40px 0 64px;border-top:1px solid var(--line);color:#6f7d8f;font:500 12.5px/1.8 var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width:720px){
+    header{padding:64px 0 40px}
+    .about{grid-template-columns:1fr;gap:22px;padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">qmfrqq / github</div>
+    <h1>把「位」和「字节」<br><span>做成能点的东西。</span></h1>
+    <p class="lead">
+      STM32 与 ESP32 上的 C，浏览器里的 TypeScript。
+      <b>xcmd</b> 让单片机有一个真正的 shell，<b>bitmap-studio</b> 让寄存器手册不再难读，
+      <b>mem-link</b> 让内存 dump 可以像数据库一样被查询。
+    </p>
+    <div class="links">
+      <a class="primary" href="https://github.com/qmjianda">GitHub →</a>
+      <a href="https://github.com/qmjianda/xcmd">xcmd</a>
+      <a href="https://qmjianda.github.io/bitmap-studio/">bitmap-studio</a>
+      <a href="https://qmjianda.github.io/mem-link/">mem-link</a>
+      <a href="https://qmjianda.github.io/tck-atlas/">tck-atlas</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec">
+    <h2>嵌入式</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="name"><span class="dot"></span>xcmd</div>
+        <p>零动态分配、两个回调即可移植的嵌入式 shell。UTF-8 行编辑、Tab 补全、历史记录、ANSI 颜色，VFS 与 Fatfs / socket 作为可选扩展。</p>
+        <div class="acts">
+          <a href="https://github.com/qmjianda/xcmd">仓库</a>
+          <a href="https://github.com/qmjianda/xcmd/releases">Release</a>
+        </div>
+        <div class="meta">C · STM32 / ESP32 / Arduino / Linux</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>XNanoReadLine</div>
+        <p>给串口、TCP 等字符流加一个简易 readline：行编辑、历史、补全，几百行就能读懂的实现。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/XNanoReadLine">仓库</a></div>
+        <div class="meta">C · 嵌入式</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>mcu_lib</div>
+        <p>单片机上反复用到的那一撮东西：环形缓冲、延时、软定时器、常用驱动封装。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/mcu_lib">仓库</a></div>
+        <div class="meta">C · STM32</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>位与寄存器</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="name"><span class="dot"></span>bitmap-studio</div>
+        <p>把 32/64 位寄存器画成零重叠的位域图，粘贴一个值就反解出每个字段；导出的结果是单个 HTML 文件，直接发给同事。</p>
+        <div class="acts">
+          <a href="https://qmjianda.github.io/bitmap-studio/">在线使用</a>
+          <a href="https://github.com/qmjianda/bitmap-studio">仓库</a>
+        </div>
+        <div class="meta">TypeScript · 纯前端</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>bitcalc</div>
+        <p>表达式 + 64 格 bit 网格 + 位域读写 + 协议解析。uTools 插件，随手按出来。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/bitcalc">仓库</a></div>
+        <div class="meta">JavaScript · uTools</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>tck-atlas</div>
+        <p>DDR4 / DDR5 每个时序参数的波形、测量括号和换算器，中英双语。手册里最难读的那几页。</p>
+        <div class="acts">
+          <a href="https://qmjianda.github.io/tck-atlas/">在线查看</a>
+          <a href="https://github.com/qmjianda/tck-atlas">仓库</a>
+        </div>
+        <div class="meta">JavaScript · 双语</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>二进制</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="name"><span class="dot"></span>mem-link</div>
+        <p>拖入一个内存 dump，按结构体解释成树；跟指针、跟链表，把一次性的分析沉淀成可复用的「蓝图」。纯前端、零网络。</p>
+        <div class="acts">
+          <a href="https://qmjianda.github.io/mem-link/">在线使用</a>
+          <a href="https://github.com/qmjianda/mem-link">仓库</a>
+        </div>
+        <div class="meta">TypeScript · 单 HTML 导出</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>mem-link-packs</div>
+        <p>377 个格式 pack：ELF、PE、ZIP、SQLite、NTFS、APFS、DICOM、GGUF……从 Nybble 与 ImHex 生态移植，可一键装进 mem-link。</p>
+        <div class="acts">
+          <a href="https://qmjianda.github.io/mem-link-packs/">目录</a>
+          <a href="https://github.com/qmjianda/mem-link-packs">仓库</a>
+        </div>
+        <div class="meta">TypeScript · 混合许可</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>loglayer</div>
+        <p>GB 级日志的分层管道：mmap 建索引、虚拟滚动、ripgrep 搜索，1 GB 文件秒开。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/loglayer">仓库</a></div>
+        <div class="meta">TypeScript · Electron</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>日常</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="name"><span class="dot"></span>dir-navigator</div>
+        <p>uTools 插件：书签栏 + Miller 列，Windows 深层目录两下点到位。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/dir-navigator">仓库</a></div>
+        <div class="meta">JavaScript · uTools</div>
+      </article>
+      <article class="card">
+        <div class="name"><span class="dot"></span>PyBitCalc</div>
+        <p>bitcalc 的桌面版前身：PyQt5 位运算计算器，64 位整数与位域视图。</p>
+        <div class="acts"><a href="https://github.com/qmjianda/PyBitCalc">仓库</a></div>
+        <div class="meta">Python · PyQt5</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>关于</h2>
+    <div class="about">
+      <div>
+        <h3>为什么做这些</h3>
+        <p>大多是为了解决自己遇到的具体问题：寄存器手册太难读、内存 dump 只能靠猜、单片机上没有好用的 shell。做出来之后发现别人也在疼同样的地方，于是留在这里。</p>
+      </div>
+      <div>
+        <h3>可以怎么用</h3>
+        <ul>
+          <li>全部代码 MIT 许可，商用、改名、闭源分发都可以。</li>
+          <li>遇到 bug 请开 issue，带上复现步骤和环境。</li>
+          <li>想要新格式 / 新芯片的支持，开 issue 描述场景即可。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>© 2026 qmfrqq · MIT</div>
+  <div><a href="https://github.com/qmjianda">github.com/qmjianda</a></div>
+</footer>
+
+</body>
+</html>
